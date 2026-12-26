@@ -1,0 +1,35 @@
+<?php
+
+class StudentRepository
+{
+    public function __construct(private PDO $db)
+    {
+    }
+
+    public function create(array $student): int
+    {
+        $sql = 'INSERT INTO students
+            (admission_number, first_name, last_name, date_of_birth, gender, class_name, email, phone)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
+
+        $values = [];
+        $fields = ['admission_number', 'first_name', 'last_name', 'date_of_birth',
+                   'gender', 'class_name', 'email', 'phone'];
+
+        foreach ($fields as $field) {
+            $value = trim($student[$field] ?? '');
+            $values[] = $value === '' ? null : $value;
+        }
+
+        try {
+            $this->db->prepare($sql)->execute($values);
+        } catch (PDOException $e) {
+            if (($e->errorInfo[1] ?? null) === 1062) {
+                throw new InvalidArgumentException('Admission number already exists.');
+            }
+            throw $e;
+        }
+
+        return (int) $this->db->lastInsertId();
+    }
+}
