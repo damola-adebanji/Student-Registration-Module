@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php endforeach; ?>
 <form method="post">
     <?php require __DIR__ . '/includes/form_fields.php'; ?>
-       <a class="button cancel" href="students.php">Cancel</a>
+    <button type="submit">Save student</button>
+    <a class="button cancel" href="students.php">Cancel</a>
 </form>
 </main>
