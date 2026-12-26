@@ -49,15 +49,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php endforeach; ?>
 
 <form method="post">
-    <?php foreach ($fields as $name => [$label, $type, $max]): ?>
-        <p>
-            <label for="<?= $name ?>"><?= $label ?></label><br>
-            <input type="<?= $type ?>" id="<?= $name ?>" name="<?= $name ?>"
-                   maxlength="<?= $max ?>"
-                   value="<?= htmlspecialchars($student[$name] ?? '') ?>">
-        </p>
-    <?php endforeach; ?>
-
+            <?php foreach ($fields as $name => [$label, $type, $max]): ?>
+            <?php if ($name === 'gender'): ?>
+                <p>
+                    Gender<br>
+                    <?php foreach (['Male', 'Female'] as $option): ?>
+                        <label>
+                            <input type="radio" name="gender" value="<?= $option ?>"
+                                <?= ($student['gender'] ?? '') === $option ? 'checked' : '' ?>>
+                            <?= $option ?>
+                        </label>
+                    <?php endforeach; ?>
+                </p>
+            <?php else: ?>
+                <p>
+                    <label for="<?= $name ?>"><?= $label ?></label><br>
+                    <input type="<?= $type ?>" id="<?= $name ?>" name="<?= $name ?>"
+                           maxlength="<?= $max ?>"
+                           value="<?= htmlspecialchars($student[$name] ?? '') ?>">
+                </p>
+            <?php endif; ?>
+        <?php endforeach; ?>
     <button type="submit">Save changes</button>
 </form>
 <p><a href="student.php?id=<?= $id ?>">Cancel</a></p>
