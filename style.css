@@ -34,3 +34,7 @@ tr:hover td { background: #f0f9f3; }
 .button.cancel { background: #5b6660; }
 .button.cancel:hover { background: #414a45; }
 .button.cancel:active { background: #9b1c1c; }
+/* Second button on the landing page */
+.hero .button + .button { background: #c2410c; color: #fff; }
+.hero .button + .button:hover { background: #9a3412; color: #fff; }
+.hero .button + .button:active { background: #7c2d12; color: #fff; }
