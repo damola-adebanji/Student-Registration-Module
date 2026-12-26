@@ -5,6 +5,7 @@
 <title>Student Registration</title>
 <link rel="stylesheet" href="style.css">
 <header>
+    <a href="index.php">Home</a>
     <a href="students.php">Students</a>
     <a href="register.php">Register a student</a>
 </header>
