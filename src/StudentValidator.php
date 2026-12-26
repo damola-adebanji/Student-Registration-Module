@@ -37,6 +37,27 @@ class StudentValidator
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors['email'] = 'Email address is not valid.';
         }
+              $gender = trim($student['gender'] ?? '');
+
+        if ($gender !== '' && !in_array($gender, ['Male', 'Female'], true)) {
+            $errors['gender'] = 'Gender must be Male or Female.';
+        }
+
+        $maxLengths = [
+            'admission_number' => 30,
+            'first_name'       => 100,
+            'last_name'        => 100,
+            'class_name'       => 50,
+            'email'            => 150,
+            'phone'            => 20,
+        ];
+
+        foreach ($maxLengths as $field => $max) {
+            if (mb_strlen(trim($student[$field] ?? '')) > $max) {
+                $label = ucfirst(str_replace('_', ' ', $field));
+                $errors[$field] = "$label must not exceed $max characters.";
+            }
+        }
         return $errors;
     }
 }

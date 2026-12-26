@@ -64,4 +64,22 @@ class StudentValidatorTest extends TestCase
 
         $this->assertArrayHasKey('email', $errors);
     }
+    
+    public function testUnknownGenderIsRejected(): void
+    {
+        $this->student['gender'] = 'banana';
+
+        $errors = (new StudentValidator())->validate($this->student);
+
+        $this->assertArrayHasKey('gender', $errors);
+    }
+
+    public function testTooLongFirstNameIsRejected(): void
+    {
+        $this->student['first_name'] = str_repeat('a', 101);
+
+        $errors = (new StudentValidator())->validate($this->student);
+
+        $this->assertArrayHasKey('first_name', $errors);
+    }
     }
