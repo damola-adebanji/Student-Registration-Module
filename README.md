@@ -34,3 +34,13 @@ Run these in Git Bash, from the project folder, with MySQL running:
 curl -L -o phpunit.phar https://phar.phpunit.de/phpunit-13.phar
 /c/xampp/php/php.exe phpunit.phar tests
 ```
+## Assumptions
+- Admission number, first name, last name, date of birth, gender and class are required.
+- Email and phone number are optional. Phone format is not checked.
+- Admission numbers are unique, have no fixed format and cannot be changed after registration.
+- Gender is recorded as "Male" or "Female".
+- Class is entered as free text.
+- Date of birth cannot be in the future. No minimum or maximum age is applied.
+- There is no login; the module is for local use by trusted staff.
+- Deleting students is not included, as the brief did not ask for it.
+- The database uses XAMPP's default `root` account with no password, for local use only.
