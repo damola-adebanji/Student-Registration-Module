@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/config/error_handler.php';
 require __DIR__ . '/config/database.php';
 require __DIR__ . '/src/StudentValidator.php';
 require __DIR__ . '/src/StudentRepository.php';
