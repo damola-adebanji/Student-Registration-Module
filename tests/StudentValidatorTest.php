@@ -37,4 +37,31 @@ class StudentValidatorTest extends TestCase
 
         $this->assertArrayHasKey('first_name', $errors);
     }
-}
+
+    public function testImpossibleDateIsRejected(): void
+    {
+        $this->student['date_of_birth'] = '2012-02-30';
+
+        $errors = (new StudentValidator())->validate($this->student);
+
+        $this->assertArrayHasKey('date_of_birth', $errors);
+    }
+
+    public function testFutureDateIsRejected(): void
+    {
+        $this->student['date_of_birth'] = date('Y-m-d', strtotime('+1 day'));
+
+        $errors = (new StudentValidator())->validate($this->student);
+
+        $this->assertArrayHasKey('date_of_birth', $errors);
+    }
+
+    public function testBadEmailIsRejected(): void
+    {
+        $this->student['email'] = 'ada.example.com';
+
+        $errors = (new StudentValidator())->validate($this->student);
+
+        $this->assertArrayHasKey('email', $errors);
+    }
+    }
