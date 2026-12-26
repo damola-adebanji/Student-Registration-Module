@@ -30,3 +30,4 @@ $labels = [
 <?php endforeach; ?>
 
 <p><a href="students.php">Back to all students</a></p>
+<p><a href="edit.php?id=<?= (int) $student['id'] ?>">Edit student</a></p>

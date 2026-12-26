@@ -47,4 +47,22 @@ class StudentRepository
 
         return $statement->fetch() ?: null;
     }
+   
+    public function update(int $id, array $student): void
+    {
+        $sql = 'UPDATE students SET first_name = ?, last_name = ?, date_of_birth = ?,
+            gender = ?, class_name = ?, email = ?, phone = ? WHERE id = ?';
+
+        $values = [];
+        $fields = ['first_name', 'last_name', 'date_of_birth',
+                   'gender', 'class_name', 'email', 'phone'];
+
+        foreach ($fields as $field) {
+            $value = trim($student[$field] ?? '');
+            $values[] = $value === '' ? null : $value;
+        }
+
+        $values[] = $id;
+        $this->db->prepare($sql)->execute($values);
+    }
     }
