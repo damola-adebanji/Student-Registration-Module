@@ -21,14 +21,12 @@ $labels = [
     'phone'            => 'Phone',
 ];
 ?>
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<title>Student Details</title>
-<h1>Student Details</h1>
-
-<?php foreach ($labels as $field => $label): ?>
-    <p><strong><?= $label ?>:</strong> <?= htmlspecialchars($student[$field] ?? '') ?></p>
-<?php endforeach; ?>
-
-<p><a href="students.php">Back to all students</a></p>
-<p><a href="edit.php?id=<?= (int) $student['id'] ?>">Edit student</a></p>
+<?php require __DIR__ . '/includes/header.php'; ?>
+<h1><?= htmlspecialchars($student['first_name'] . ' ' . $student['last_name']) ?></h1>
+<div class="table"><table>
+    <?php foreach ($labels as $field => $label): ?>
+        <tr><th><?= $label ?></th><td><?= htmlspecialchars($student[$field] ?? '') ?></td></tr>
+    <?php endforeach; ?>
+</table></div>
+<p><a class="button" href="edit.php?id=<?= (int) $student['id'] ?>">Edit student</a></p>
+</main>

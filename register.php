@@ -36,47 +36,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Register Student</title>
-</head>
-<body>
-    <h1>Register a Student</h1>
-
-    <?php if (isset($_GET['success'])): ?>
-        <p style="color: green;">Student registered successfully.</p>
-    <?php endif; ?>
-
-    <?php foreach ($errors as $error): ?>
-        <p style="color: red;"><?= htmlspecialchars($error) ?></p>
-    <?php endforeach; ?>
-
-    <form method="post">
-                <?php foreach ($fields as $name => [$label, $type, $max]): ?>
-            <?php if ($name === 'gender'): ?>
-                <p>
-                    Gender<br>
-                    <?php foreach (['Male', 'Female'] as $option): ?>
-                        <label>
-                            <input type="radio" name="gender" value="<?= $option ?>"
-                                <?= ($student['gender'] ?? '') === $option ? 'checked' : '' ?>>
-                            <?= $option ?>
-                        </label>
-                    <?php endforeach; ?>
-                </p>
-            <?php else: ?>
-                <p>
-                    <label for="<?= $name ?>"><?= $label ?></label><br>
-                    <input type="<?= $type ?>" id="<?= $name ?>" name="<?= $name ?>"
-                           maxlength="<?= $max ?>"
-                           value="<?= htmlspecialchars($student[$name] ?? '') ?>">
-                </p>
-            <?php endif; ?>
-        <?php endforeach; ?>
-
-        <button type="submit">Register</button>
-    </form>
-</body>
-</html>
+<?php require __DIR__ . '/includes/header.php'; ?>
+<h1>Register A Student</h1>
+<?php if (isset($_GET['success'])): ?>
+    <p class="success">Student registered.</p>
+<?php endif; ?>
+<?php foreach ($errors as $error): ?>
+    <p class="error"><?= htmlspecialchars($error) ?></p>
+<?php endforeach; ?>
+<form method="post">
+    <?php require __DIR__ . '/includes/form_fields.php'; ?>
+    <button type="submit">Register student</button>
+</form>
+</main>

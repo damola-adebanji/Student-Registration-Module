@@ -1,0 +1,33 @@
+body { margin: 0; font-family: "Segoe UI", sans-serif; background: #f2f6f4; color: #17261f; }
+header { background: #14532d; padding: 16px; display: flex; flex-wrap: wrap; gap: 20px; }
+header a { color: #fff; }
+main { max-width: 720px; margin: 24px auto; padding: 24px; background: #fff; border-top: 4px solid #14532d; }
+a { color: #14532d; }
+label { display: block; font-weight: 600; }
+input:not([type=radio]) { box-sizing: border-box; width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #8aa196; border-radius: 4px; font: inherit; }
+.radio { display: inline-block; margin-right: 20px; font-weight: normal; }
+button, .button { display: inline-block; background: #14532d; color: #fff; border: 0; border-radius: 4px; padding: 10px 18px; font: inherit; text-decoration: none; cursor: pointer; }
+.error, .success { padding: 10px; border-left: 4px solid; }
+.error { color: #9b1c1c; background: #fdecec; }
+.success { color: #14532d; background: #e5f4ea; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #cfdcd5; }
+/* Buttons: mouse over, then pressed */
+button:hover, .button:hover { background: #1d7a43; }
+button:active, .button:active { background: #b45309; }
+
+/* Text and date fields: mouse over, then clicked */
+input:not([type=radio]):hover { border-color: #1d7a43; background: #f0f9f3; }
+input:not([type=radio]):focus { border-color: #b45309; background: #fff8e6; outline: 2px solid #b45309; }
+
+/* Radio buttons and their words */
+input[type=radio] { accent-color: #14532d; }
+.radio:hover { color: #1d7a43; }
+.radio:active { color: #b45309; }
+
+/* Links and table rows */
+header a:hover, header a:active { color: #fde68a; }
+main a:not(.button):hover { color: #1d7a43; }
+main a:not(.button):active { color: #b45309; }
+tr:hover td { background: #f0f9f3; }

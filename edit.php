@@ -39,37 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<title>Edit Student</title>
+<?php require __DIR__ . '/includes/header.php'; ?>
 <h1>Edit <?= htmlspecialchars($student['admission_number']) ?></h1>
-
 <?php foreach ($errors as $error): ?>
-    <p style="color: red;"><?= htmlspecialchars($error) ?></p>
+    <p class="error"><?= htmlspecialchars($error) ?></p>
 <?php endforeach; ?>
-
 <form method="post">
-            <?php foreach ($fields as $name => [$label, $type, $max]): ?>
-            <?php if ($name === 'gender'): ?>
-                <p>
-                    Gender<br>
-                    <?php foreach (['Male', 'Female'] as $option): ?>
-                        <label>
-                            <input type="radio" name="gender" value="<?= $option ?>"
-                                <?= ($student['gender'] ?? '') === $option ? 'checked' : '' ?>>
-                            <?= $option ?>
-                        </label>
-                    <?php endforeach; ?>
-                </p>
-            <?php else: ?>
-                <p>
-                    <label for="<?= $name ?>"><?= $label ?></label><br>
-                    <input type="<?= $type ?>" id="<?= $name ?>" name="<?= $name ?>"
-                           maxlength="<?= $max ?>"
-                           value="<?= htmlspecialchars($student[$name] ?? '') ?>">
-                </p>
-            <?php endif; ?>
-        <?php endforeach; ?>
+    <?php require __DIR__ . '/includes/form_fields.php'; ?>
     <button type="submit">Save changes</button>
+    <a href="student.php?id=<?= $id ?>">Cancel</a>
 </form>
-<p><a href="student.php?id=<?= $id ?>">Cancel</a></p>
+</main>
