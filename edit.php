@@ -47,6 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <form method="post">
     <?php require __DIR__ . '/includes/form_fields.php'; ?>
     <button type="submit">Save changes</button>
-    <a href="student.php?id=<?= $id ?>">Cancel</a>
+        <a class="button cancel" href="student.php?id=<?= $id ?>">Cancel</a>
 </form>
 </main>
