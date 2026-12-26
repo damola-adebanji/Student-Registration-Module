@@ -32,4 +32,19 @@ class StudentRepository
 
         return (int) $this->db->lastInsertId();
     }
-}
+
+    public function all(): array
+    {
+        return $this->db
+            ->query('SELECT * FROM students ORDER BY last_name, first_name')
+            ->fetchAll();
+    }
+
+    public function find(int $id): ?array
+    {
+        $statement = $this->db->prepare('SELECT * FROM students WHERE id = ?');
+        $statement->execute([$id]);
+
+        return $statement->fetch() ?: null;
+    }
+    }
